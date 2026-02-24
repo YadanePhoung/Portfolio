@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<link rel="icon" href="assets/favicon.ico">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amarante&display=swap" rel="stylesheet">
+
+<style>
+/* Body & soft background */
+body {
+    font-family: "Amarante", serif;
+    margin: 0;
+    background-color: #f0f0f0; /* light neutral background for readability */
+    padding-top: 70px; /* space for fixed navbar */
+}
+
+/* Navbar */
+.navbar {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    padding: 15px;
+    text-align: center;
+    border-radius: 15px;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.5);
+    transition: backdrop-filter 0.3s, background 0.3s;
+    backdrop-filter: blur(0px);
+}
+
+.navbar.blur {
+    backdrop-filter: blur(10px);
+}
+
+.navbar a {
+    color: white;
+    margin: 20px;
+    text-decoration: none;
+    font-size: 20px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.navbar a:hover {
+    transform: scale(1.1);
+    color: #f7b500;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 150px 20px 80px 20px;
+    background: rgba(255, 255, 255, 0.8); /* softer white with transparency */
+    border-radius: 15px;
+    margin: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.hero img {
+    width: 150px;
+    border-radius: 15px;
+    transition: transform 0.3s ease;
+}
+
+.hero img:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+}
+
+.hero h1 {
+    font-size: 40px;
+}
+
+/* About Section */
+.about {
+    position: relative;
+    padding: 50px;
+    text-align: center;
+    color: #333; /* dark text for better contrast */
+    border-radius: 15px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.6); /* light transparent background */
+    margin: 20px;
+}
+
+.about::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url("assets/about.jpg");
+    background-size: cover;
+    background-position: center;
+    filter: blur(8px);
+    opacity: 0.3;
+    z-index: -1;
+}
+
+.about-img {
+    width: 200px;
+    border-radius: 15px;
+    margin: 20px 0;
+    transition: transform 0.3s ease;
+}
+
+.about-img:hover {
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+/* Projects */
+.projects {
+    padding: 50px;
+    background: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    border-radius: 15px;
+    margin: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.project-box {
+    margin: 20px;
+    padding: 20px;
+    border: 1px solid #ccc;
+    display: inline-block;
+    width: 250px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.9);
+}
+
+/* Contact */
+.contact {
+    padding: 50px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.8);
+    margin: 20px;
+    border-radius: 15px;
+}
+
+.social-links {
+    margin-top: 10px;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 10px;
+    text-decoration: none;
+    color: #333;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-links a:hover {
+    transform: scale(1.1);
+    color: #f7b500;
+}
+
+.social-icon {
+    width: 25px;
+    height: 25px;
+    margin-right: 8px;
+}
+
+/* Footer */
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="navbar">
+    <a href="#">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+    <img src="assets/profile.jpg" alt="Profile Picture">
+    <h1>Phoung Yadane</h1>
+    <p>IT Student | Future Cybersecurity Specialist</p>
+</section>
+
+<section class="about" id="about">
+    <h2>About Me</h2>
+    <img src="assets/about.jpg" alt="About Me Picture" class="about-img">
+    <p>
+    I am an IT student learning programming and cybersecurity.
+    I enjoy building websites and learning new technologies.
+    </p>
+</section>
+
+<section class="projects" id="projects">
+    <h2>My Projects</h2>
+
+    <div class="project-box">
+        <h3>Password Security Analyzer</h3>
+        <p>Python project that checks password strength.</p>
+    </div>
+
+    <div class="project-box">
+        <h3>Portfolio Website</h3>
+        <p>My personal portfolio website.</p>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <h2>Contact</h2>
+    <p>Email: phoungyadane@email.com</p>
+    <div class="social-links">
+        <a href="https://github.com/YadanePhoung" target="_blank">
+            <img src="assets/github.png" alt="GitHub Logo" class="social-icon">GitHub
+        </a>
+        <a href="https://www.facebook.com/share/1DjUAUSc7X/?mibextid=wwXIfr" target="_blank">
+            <img src="assets/facebook.png" alt="Facebook Logo" class="social-icon">Facebook
+        </a>
+    </div>
+</section>
+
+<footer>
+Portfolio 2026
+</footer>
+
+<script>
+// Navbar blur on scroll
+const navbar = document.querySelector('.navbar');
+window.addEventListener('scroll', () => {
+    if(window.scrollY > 50){
+        navbar.classList.add('blur');
+    } else {
+        navbar.classList.remove('blur');
+    }
+});
+</script>
+
+</body>
+</html>
